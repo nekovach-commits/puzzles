@@ -49,12 +49,14 @@ table.g td.bl{border-left:3px solid #000}
 table.g td.br{border-right:3px solid #000}
 table.g td.bt{border-top:3px solid #000}
 table.g td.bb{border-bottom:3px solid #000}
-td.c.hl,td.lab.hl,td.labv.hl{background:#d4d4d4}
+td.c.hl,td.lab.hl,td.labv.hl{background:#cfcfcf}
+td.c.hl2,td.lab.hl2,td.labv.hl2{background:#ececec}
 td.c.sel{background:#9a9a9a;outline:3px solid #000;outline-offset:-3px}
 td.c.o{font-weight:bold}
 td.c.bad{outline:4px dashed #000;outline-offset:-4px}
 /* color mode (Colorsoft) */
 body.color td.c.hl,body.color td.lab.hl,body.color td.labv.hl{background:#ffe866 !important}
+body.color td.c.hl2,body.color td.lab.hl2,body.color td.labv.hl2{background:#fff6c2 !important}
 body.color td.c.sel{background:#ffc800 !important}
 body.color td.c.o{color:#0a6b1f}
 body.color td.c.x{color:#b01010}
@@ -334,11 +336,12 @@ function paintAll(){
   var s=pstate(cur.uid).s,cells=$("grid").getElementsByTagName("td");
   for(var x=0;x<cells.length;x++){
     var t=cells[x],R=t.getAttribute("data-R"),C=t.getAttribute("data-C");
-    var base=t.className.replace(/ ?\b(hl|sel|o|x|bad)\b/g,"");
+    var base=t.className.replace(/ ?\b(hl2|hl|sel|o|x|bad)\b/g,"");
     var isCell=/^c\b/.test(base);
     if(isCell)cellMap[R+","+C]=t;
     var add="";
     if(sel&&((R!=null&&+R==sel.R)||(C!=null&&+C==sel.C)))add+=" hl";
+    else if(sel&&((R!=null&&matchKey(rowKey(+R)))||(C!=null&&matchKey(colKey(+C)))))add+=" hl2";
     if(isCell){
       if(sel&&+R==sel.R&&+C==sel.C)add+=" sel";
       var v=s[R+","+C];
@@ -350,6 +353,10 @@ function paintAll(){
     t.className=base+add;
   }
 }
+// same item (same category + same item) shown as both a row and a column elsewhere
+function rowKey(R){return rowCats[Math.floor(R/k)]+":"+(R%k);}
+function colKey(C){return colCats[Math.floor(C/k)]+":"+(C%k);}
+function matchKey(key){return key===rowKey(sel.R)||key===colKey(sel.C);}
 function setMark(v){
   if(!sel){setMsg("Tap a square first.");return;}
   var p=pstate(cur.uid),s=p.s,batch=[],key=sel.R+","+sel.C;
