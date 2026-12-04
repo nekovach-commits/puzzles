@@ -1,0 +1,11 @@
+{
+ "salt": "EAf33eT7xvqOcwQkGVIlYA==",
+ "iter": 200000,
+ "check": {
+  "iv": "VBju8802ofLMl/W8",
+  "ct": "uguZJyeUN6z6pnIndVDrt5qI/KI="
+ },
+ "books": [
+  "lop5.json"
+ ]
+}
